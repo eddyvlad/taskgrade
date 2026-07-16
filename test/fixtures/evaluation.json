@@ -11,7 +11,7 @@
     "title": "Preserve pagination state",
     "body": "The second page immediately resets to page one. Reproduce, fix, and add regression coverage.",
     "expectedTaskShape": "normal-bug",
-    "expectedComplexity": "medium"
+    "expectedComplexity": "low"
   },
   {
     "id": "migration",

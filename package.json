@@ -22,7 +22,7 @@
     "local-first"
   ],
   "bin": {
-    "taskgrade": "./dist/cli.js"
+    "taskgrade": "dist/cli.js"
   },
   "files": [
     "dist",

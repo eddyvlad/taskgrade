@@ -3,6 +3,7 @@ dist/
 coverage/
 *.tgz
 .DS_Store
+.idea/
 .env
 .env.*
 taskgrade.config.json

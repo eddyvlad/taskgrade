@@ -1,0 +1,12 @@
+src/
+test/
+.github/
+.agents/
+coverage/
+*.tgz
+biome.json
+tsconfig*.json
+vitest.config.ts
+CONTRIBUTING.md
+SECURITY.md
+AGENTS.md

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1",
+  "id": "coding-agents-2026-07",
+  "version": "1.0.0",
+  "description": "Starter policy for selecting coding-agent models across independent subscription pools.",
+  "taskShapes": [
+    {
+      "id": "mechanical",
+      "description": "Explicit local edits, formatting, renames, narrow CSS corrections, or routine documentation."
+    },
+    {
+      "id": "deterministic-tests",
+      "description": "Inputs, expected outputs, and validation patterns are explicit."
+    },
+    {
+      "id": "normal-bug",
+      "description": "A bounded defect with a reasonably clear subsystem and ordinary diagnosis."
+    },
+    {
+      "id": "well-specified-feature",
+      "description": "Behavior and boundaries are settled, including established cross-layer work."
+    },
+    {
+      "id": "repetitive-long-context",
+      "description": "Many similar transformations or retrieval steps with low branching."
+    },
+    {
+      "id": "tool-heavy-long-horizon",
+      "description": "Many dependent tool operations, searches, or execution stages are required."
+    },
+    {
+      "id": "ambiguous-debugging",
+      "description": "Several plausible causes require evidence gathering before implementation."
+    },
+    {
+      "id": "subtle-refactor",
+      "description": "Behavior preservation and indirect effects dominate."
+    },
+    {
+      "id": "migration",
+      "description": "Schema, storage, compatibility, rollout, or data transformation is central."
+    },
+    {
+      "id": "architecture",
+      "description": "A new boundary, contract, subsystem, persistence design, or major technical decision is required."
+    },
+    {
+      "id": "ui-implementation",
+      "description": "A clear design or specification must be implemented accurately."
+    },
+    {
+      "id": "ui-visual-refinement",
+      "description": "Visual judgment, interaction quality, responsive behavior, or screenshot comparison is central."
+    },
+    {
+      "id": "multi-repository-or-security",
+      "description": "Work crosses repositories or security boundaries, or carries exceptional operational risk."
+    }
+  ],
+  "models": [
+    {
+      "id": "codex/gpt-5.6-luna/low",
+      "pool": "codex",
+      "strength": 1,
+      "description": "Explicit, repeatable, low-risk throughput."
+    },
+    {
+      "id": "codex/gpt-5.6-terra/medium",
+      "pool": "codex",
+      "strength": 2,
+      "description": "Ordinary engineering default."
+    },
+    {
+      "id": "codex/gpt-5.6-terra/high",
+      "pool": "codex",
+      "strength": 3,
+      "description": "Difficult but bounded engineering."
+    },
+    {
+      "id": "codex/gpt-5.6-sol/medium",
+      "pool": "codex",
+      "strength": 4,
+      "description": "Open-ended analysis and broad follow-through."
+    },
+    {
+      "id": "codex/gpt-5.6-sol/high",
+      "pool": "codex",
+      "strength": 5,
+      "description": "Architecture, subtle diagnosis, and high-risk cross-layer work."
+    },
+    {
+      "id": "codex/gpt-5.6-sol/extra-high",
+      "pool": "codex",
+      "strength": 6,
+      "description": "Exceptional escalation."
+    },
+    {
+      "id": "antigravity-gemini/3.5-flash/low",
+      "pool": "gemini",
+      "strength": 1,
+      "description": "Low-cost mechanical or deterministic work."
+    },
+    {
+      "id": "antigravity-gemini/3.5-flash/medium",
+      "pool": "gemini",
+      "strength": 2,
+      "description": "Rapid structured implementation."
+    },
+    {
+      "id": "antigravity-gemini/3.5-flash/high",
+      "pool": "gemini",
+      "strength": 3,
+      "description": "Structured higher-effort work."
+    },
+    {
+      "id": "antigravity-claude-gpt/sonnet-4.6/thinking",
+      "pool": "claude-gpt",
+      "strength": 5,
+      "description": "Difficult debugging, refactoring, comprehension, and visual judgment."
+    },
+    {
+      "id": "antigravity-claude-gpt/opus-4.6/thinking",
+      "pool": "claude-gpt",
+      "strength": 6,
+      "description": "Exceptional deep escalation."
+    }
+  ],
+  "defaultRoutes": {
+    "low": {
+      "primary": "codex/gpt-5.6-luna/low",
+      "fallback": "antigravity-gemini/3.5-flash/low",
+      "escalation": "codex/gpt-5.6-terra/medium",
+      "turnBudget": 5,
+      "escalationTrigger": "Escalate if the task reveals ambiguity or fails the same deterministic check twice."
+    },
+    "medium": {
+      "primary": "codex/gpt-5.6-terra/medium",
+      "fallback": "antigravity-gemini/3.5-flash/medium",
+      "escalation": "antigravity-claude-gpt/sonnet-4.6/thinking",
+      "turnBudget": 8,
+      "escalationTrigger": "Escalate if hidden design decisions or repeated cross-layer failures emerge."
+    },
+    "high": {
+      "primary": "codex/gpt-5.6-terra/high",
+      "fallback": "antigravity-claude-gpt/sonnet-4.6/thinking",
+      "escalation": "codex/gpt-5.6-sol/high",
+      "turnBudget": 11,
+      "escalationTrigger": "Escalate when the turn budget is reached without a validated result or material risk expands."
+    },
+    "exceptional": {
+      "primary": "codex/gpt-5.6-sol/extra-high",
+      "fallback": "antigravity-claude-gpt/opus-4.6/thinking",
+      "escalation": null,
+      "turnBudget": 14,
+      "escalationTrigger": null
+    }
+  },
+  "routes": {
+    "repetitive-long-context:medium": {
+      "primary": "antigravity-gemini/3.5-flash/medium",
+      "fallback": "codex/gpt-5.6-luna/low",
+      "escalation": "codex/gpt-5.6-terra/high",
+      "turnBudget": 12,
+      "escalationTrigger": "Escalate if hidden exceptions make the work non-repetitive or progress stalls."
+    },
+    "architecture:high": {
+      "primary": "codex/gpt-5.6-sol/high",
+      "fallback": "antigravity-claude-gpt/sonnet-4.6/thinking",
+      "escalation": "codex/gpt-5.6-sol/extra-high",
+      "turnBudget": 12,
+      "escalationTrigger": "Escalate only after a reviewed capability failure or newly discovered critical risk."
+    },
+    "ui-visual-refinement:high": {
+      "primary": "antigravity-claude-gpt/sonnet-4.6/thinking",
+      "fallback": "codex/gpt-5.6-sol/medium",
+      "escalation": "codex/gpt-5.6-sol/high",
+      "turnBudget": 10,
+      "escalationTrigger": "Escalate if visual work reveals broader architectural or interaction-state problems."
+    },
+    "migration:high": {
+      "primary": "codex/gpt-5.6-terra/high",
+      "fallback": "antigravity-gemini/3.5-flash/high",
+      "escalation": "codex/gpt-5.6-sol/high",
+      "turnBudget": 10,
+      "escalationTrigger": "Escalate if data assumptions remain uncertain or rollback safety cannot be proven."
+    },
+    "multi-repository-or-security:exceptional": {
+      "primary": "codex/gpt-5.6-sol/extra-high",
+      "fallback": "antigravity-claude-gpt/opus-4.6/thinking",
+      "escalation": null,
+      "turnBudget": 14,
+      "escalationTrigger": null
+    }
+  }
+}

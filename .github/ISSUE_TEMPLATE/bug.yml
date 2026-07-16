@@ -1,0 +1,31 @@
+name: Bug report
+description: Report reproducible incorrect behavior
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Include sanitized task input, configuration, and commands.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TaskGrade version
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Ollama and model version
+    validations:
+      required: true

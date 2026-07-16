@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mechanical-doc",
+    "title": "Correct a README typo",
+    "body": "Replace one misspelled command name and verify the link still resolves.",
+    "expectedTaskShape": "mechanical",
+    "expectedComplexity": "low"
+  },
+  {
+    "id": "normal-bug",
+    "title": "Preserve pagination state",
+    "body": "The second page immediately resets to page one. Reproduce, fix, and add regression coverage.",
+    "expectedTaskShape": "normal-bug",
+    "expectedComplexity": "medium"
+  },
+  {
+    "id": "migration",
+    "title": "Add a reversible schema migration",
+    "body": "Add a non-null field with a backfill, rollback steps, integrity checks, and compatibility coverage.",
+    "expectedTaskShape": "migration",
+    "expectedComplexity": "high"
+  },
+  {
+    "id": "architecture",
+    "title": "Design a new persistence boundary",
+    "body": "Define a new durable subsystem boundary and settle ownership, failure behavior, and migration strategy.",
+    "expectedTaskShape": "architecture",
+    "expectedComplexity": "high"
+  },
+  {
+    "id": "non-actionable",
+    "title": "Choose an unspecified product direction",
+    "body": "We may redesign settings, but the product owner has not decided whether configuration belongs in files or a database.",
+    "expectedTaskShape": null,
+    "expectedComplexity": null
+  }
+]

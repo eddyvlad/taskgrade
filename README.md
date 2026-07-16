@@ -36,6 +36,18 @@ the npm package and are never downloaded during installation.
 
 ## Install
 
+First, [install Ollama](https://ollama.com/download) and ensure its local server
+is running. The Ollama desktop application starts the server automatically. If
+you use the CLI without the desktop application, start it in a separate
+terminal:
+
+```sh
+ollama serve
+```
+
+Then install TaskGrade, download its default classifier model through Ollama,
+and verify the complete setup:
+
 ```sh
 npm install --global taskgrade
 taskgrade setup
@@ -45,6 +57,7 @@ taskgrade doctor
 Or run it without a global installation:
 
 ```sh
+npx -y taskgrade setup
 npx -y taskgrade doctor
 ```
 
